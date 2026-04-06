@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENVE 2024 — La inseguridad que frena a los negocios de México</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --b900:#071525;--b800:#0d2140;--b700:#112d5a;--b600:#1a3f7e;
+  --b500:#2354a8;--b400:#2e6bc8;--b300:#4d8ee0;--b200:#7ab3f0;
+  --b100:#b3d4fa;--b050:#deeeff;--b010:#f0f8ff;
+  --white:#ffffff;--gray:#f1f5f9;--border:#dde6f0;
+  --text:#0d1f3a;--text2:#2d4870;--text3:#6b85a8;--text4:#9bb0c8;
+  --red:#c8281e;--red2:#e05a52;--redbg:#fff0ef;--redbr:#fcc8c5;
+  --orange:#c96010;--orangebg:#fff4ec;--orangebr:#f9c49a;
+  --green:#1a7a42;--greenbg:#edfdf5;--greenbr:#a3e9c4;
+  --amber:#b57a10;--amberbg:#fffaeb;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:15px;scroll-behavior:smooth;}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--b010);color:var(--text);line-height:1.65;}
+
+/* ── PANEL ──────────────────────────────────────── */
+.pmask{display:none;position:fixed;inset:0;background:rgba(7,21,37,.6);z-index:500;backdrop-filter:blur(3px);}
+.pmask.open{display:block;}
+.pdrawer{position:fixed;top:0;right:0;width:380px;height:100vh;background:#fff;border-left:3px solid var(--b400);z-index:600;overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.pdrawer.open{transform:translateX(0);}
+.ptop{background:var(--b700);padding:1.4rem;color:#fff;position:relative;}
+.ptop-tag{font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--b200);margin-bottom:.35rem;}
+.ptop-title{font-size:.95rem;font-weight:800;}
+.pclose{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:30px;height:30px;color:#fff;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.pclose:hover{background:rgba(255,255,255,.22);}
+.pbody{padding:1.25rem;flex:1;}
+.psec{margin-bottom:1.25rem;}
+.psec-title{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--b500);display:flex;align-items:center;gap:6px;margin-bottom:.7rem;padding-bottom:.35rem;border-bottom:2px solid var(--b050);}
+.plink{display:flex;align-items:center;gap:10px;padding:.6rem .75rem;border-radius:8px;text-decoration:none;color:var(--text2);font-size:.75rem;border:1px solid var(--border);transition:all .14s;margin-bottom:5px;background:#fff;}
+.plink:hover{border-color:var(--b300);background:var(--b010);color:var(--b600);}
+.plink-ico{width:30px;height:30px;border-radius:6px;background:var(--b050);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.plink-title{font-weight:600;font-size:.73rem;color:var(--text);}
+.plink-sub{font-size:.63rem;color:var(--text3);}
+.pcode{background:var(--b800);border-radius:6px;padding:.7rem .9rem;font-size:.65rem;color:var(--b100);line-height:1.8;margin-bottom:5px;}
+.pcode strong{color:#7dd3fc;}
+.pstat{display:flex;justify-content:space-between;align-items:center;padding:.48rem 0;border-bottom:1px solid var(--border);}
+.pstat:last-child{border-bottom:none;}
+.pstat-l{font-size:.7rem;color:var(--text3);}
+.pstat-v{font-size:.8rem;font-weight:700;color:var(--b600);}
+.pfooter{padding:1rem 1.25rem;background:var(--b050);border-top:1px solid var(--border);font-size:.65rem;color:var(--text3);line-height:1.6;}
+.pwarning{background:var(--amberbg);border:1px solid var(--orangebr);border-radius:6px;padding:.75rem;font-size:.7rem;color:#7c4a0a;line-height:1.6;margin-bottom:.75rem;}
+
+/* ── HEADER ─────────────────────────────────────── */
+.header{background:var(--b800);color:#fff;}
+.hbar{max-width:1280px;margin:0 auto;padding:.7rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08);}
+.hbar-brand{display:flex;align-items:center;gap:.75rem;}
+.hbar-logo{width:34px;height:34px;background:var(--b400);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;}
+.hbar-name{font-size:.7rem;font-weight:700;color:var(--b200);}
+.hbar-sub{font-size:.58rem;color:rgba(255,255,255,.38);}
+.hbar-right{display:flex;align-items:center;gap:.6rem;}
+.tag{font-size:.58rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;border-radius:4px;}
+.tag-b{background:rgba(77,142,224,.18);color:var(--b200);border:1px solid rgba(77,142,224,.28);}
+.tag-c{background:rgba(34,211,238,.12);color:#67e8f9;border:1px solid rgba(34,211,238,.22);}
+.btn-res{display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:5px;font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.72);cursor:pointer;background:rgba(255,255,255,.06);transition:all .15s;}
+.btn-res:hover{background:rgba(255,255,255,.13);color:#fff;}
+.hero{max-width:1280px;margin:0 auto;padding:2.25rem 2rem 2rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;}
+.hero-over{font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--b200);display:flex;align-items:center;gap:8px;margin-bottom:.55rem;}
+.hero-over::before{content:'';display:block;width:16px;height:1px;background:var(--b300);}
+.hero-h1{font-size:clamp(1.5rem,3.2vw,2.45rem);font-weight:900;line-height:1.13;letter-spacing:-.025em;margin-bottom:.6rem;}
+.hero-h1 .hl{color:var(--b200);}
+.hero-deck{font-size:.8rem;color:rgba(255,255,255,.58);line-height:1.72;max-width:560px;font-weight:300;}
+.hero-meta{display:flex;gap:1.25rem;margin-top:.9rem;flex-wrap:wrap;}
+.hmeta{display:flex;flex-direction:column;gap:1px;}
+.hmeta-l{font-size:.53rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.32);}
+.hmeta-v{font-size:.7rem;font-weight:600;color:var(--b100);}
+.hero-nums{display:flex;gap:1px;background:rgba(255,255,255,.09);border-radius:8px;overflow:hidden;}
+.hnum{background:rgba(7,21,37,.55);padding:.95rem 1.15rem;text-align:center;min-width:105px;}
+.hnum-n{font-size:1.65rem;font-weight:900;line-height:1;margin-bottom:4px;}
+.hnum-l{font-size:.57rem;color:rgba(255,255,255,.42);letter-spacing:.04em;font-weight:500;line-height:1.4;}
+.hnum-n.b{color:var(--b200);}
+.hnum-n.cy{color:#67e8f9;}
+.hnum-n.or{color:#fb923c;}
+.hnum-n.gn{color:#4ade80;}
+
+/* ── NAV ────────────────────────────────────────── */
+.nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 1px 5px rgba(0,0,0,.06);}
+.nav-in{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;overflow-x:auto;}
+.ntab{padding:.78rem 1rem;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;margin-bottom:-2px;transition:all .14s;}
+.ntab:hover{color:var(--b600);}
+.ntab.on{color:var(--b600);border-bottom-color:var(--b400);}
+
+/* ── CONTENT ────────────────────────────────────── */
+.wrap{max-width:1280px;margin:0 auto;padding:2rem;}
+.page{display:none;}.page.active{display:block;}
+@keyframes rup{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:translateY(0);}}
+.page.active .sec{animation:rup .28s ease both;}
+.page.active .sec:nth-child(2){animation-delay:.05s;}
+.page.active .sec:nth-child(3){animation-delay:.1s;}
+.page.active .sec:nth-child(4){animation-delay:.15s;}
+.sec{margin-bottom:2rem;}
+
+/* Section header */
+.sh{margin-bottom:1.2rem;}
+.sh-num{font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--b400);display:inline-flex;align-items:center;gap:6px;margin-bottom:.3rem;}
+.sh-num::after{content:'';flex:1;height:1px;background:var(--b100);min-width:36px;}
+.sh-title{font-size:1.12rem;font-weight:800;color:var(--b800);letter-spacing:-.01em;margin-bottom:.22rem;}
+.sh-lead{font-size:.8rem;color:var(--text3);line-height:1.72;max-width:720px;}
+
+/* Grids */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:.9rem;}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:.9rem;}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.15rem;box-shadow:0 1px 4px rgba(13,31,58,.04);}
+.card.cb{border-top:3px solid var(--b400);}
+.card.cr{border-top:3px solid var(--red);}
+.card.co{border-top:3px solid var(--orange);}
+.card.cg{border-top:3px solid var(--green);}
+.ct{font-size:.77rem;font-weight:700;color:var(--text);margin-bottom:2px;}
+.cs{font-size:.66rem;color:var(--text3);line-height:1.5;margin-bottom:.8rem;}
+
+/* KPI */
+.kpi{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.15rem;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(13,31,58,.04);}
+.kpi-lbl{font-size:.63rem;color:var(--text3);font-weight:600;letter-spacing:.03em;margin-bottom:.35rem;}
+.kpi-v{font-size:1.95rem;font-weight:900;line-height:1;letter-spacing:-.02em;margin-bottom:.22rem;}
+.kpi-v.b{color:var(--b500);}.kpi-v.r{color:var(--red);}.kpi-v.o{color:var(--orange);}.kpi-v.g{color:var(--green);}.kpi-v.dk{color:var(--b800);}
+.kpi-sub{font-size:.66rem;color:var(--text3);line-height:1.45;}
+.badge{display:inline-flex;align-items:center;gap:2px;font-size:.58rem;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:.45rem;align-self:flex-start;}
+.bd-r{background:var(--redbg);color:var(--red);}
+.bd-g{background:var(--greenbg);color:var(--green);}
+.bd-b{background:var(--b050);color:var(--b600);}
+.bd-o{background:var(--orangebg);color:var(--orange);}
+.bd-a{background:var(--amberbg);color:var(--amber);}
+
+/* Stat strip */
+.strip{background:var(--b800);border-radius:10px;display:flex;overflow:hidden;margin-bottom:1.1rem;}
+.ss{flex:1;padding:1.4rem 1.1rem;text-align:center;border-right:1px solid rgba(255,255,255,.09);}
+.ss:last-child{border-right:none;}
+.ss-n{font-size:1.7rem;font-weight:900;line-height:1;margin-bottom:4px;}
+.ss-n.b{color:var(--b200);}.ss-n.cy{color:#67e8f9;}.ss-n.or{color:#fb923c;}.ss-n.gn{color:#4ade80;}
+.ss-l{font-size:.59rem;font-weight:500;color:rgba(255,255,255,.42);letter-spacing:.03em;line-height:1.4;}
+
+/* Narrative boxes */
+.narr{border-radius:10px;padding:1.15rem 1.35rem;margin-bottom:.8rem;}
+.narr.nb{background:var(--b010);border:1px solid var(--b100);border-left:4px solid var(--b400);}
+.narr.nr{background:var(--redbg);border:1px solid var(--redbr);border-left:4px solid var(--red);}
+.narr.no{background:var(--orangebg);border:1px solid var(--orangebr);border-left:4px solid var(--orange);}
+.narr.ng{background:var(--greenbg);border:1px solid var(--greenbr);border-left:4px solid var(--green);}
+.narr.nc{background:#ecfeff;border:1px solid #a5f3fc;border-left:4px solid #0891b2;}
+.narr-title{font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.35rem;}
+.narr.nb .narr-title{color:var(--b600);}
+.narr.nr .narr-title{color:var(--red);}
+.narr.no .narr-title{color:var(--orange);}
+.narr.ng .narr-title{color:var(--green);}
+.narr.nc .narr-title{color:#0891b2;}
+.narr-txt{font-size:.76rem;color:var(--text2);line-height:1.72;}
+.narr-txt strong{font-weight:700;color:var(--text);}
+
+/* Callout */
+.callout{background:var(--b700);border-radius:10px;padding:1.35rem;color:#fff;display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1rem;}
+.cico{font-size:1.5rem;flex-shrink:0;}
+.ctitle{font-size:.76rem;font-weight:700;margin-bottom:.28rem;}
+.ctext{font-size:.7rem;color:rgba(255,255,255,.58);line-height:1.68;}
+
+/* Bar rows */
+.br{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;}
+.br-lbl{font-size:.68rem;color:var(--text2);flex-shrink:0;font-weight:500;}
+.br-track{flex:1;height:6px;background:var(--gray);border-radius:3px;overflow:hidden;}
+.br-fill{height:100%;border-radius:3px;transition:width .7s ease;}
+.br-val{font-size:.68rem;font-weight:700;min-width:44px;text-align:right;color:var(--text2);}
+
+/* Pills */
+.pill{display:inline-block;font-size:.6rem;font-weight:700;padding:3px 9px;border-radius:20px;line-height:1.7;letter-spacing:.03em;}
+.pb{background:var(--b050);color:var(--b700);}
+.pr{background:var(--redbg);color:var(--red);}
+.po{background:var(--orangebg);color:var(--orange);}
+.pg{background:var(--greenbg);color:var(--green);}
+.pa{background:var(--amberbg);color:var(--amber);}
+.pgray{background:var(--gray);color:var(--text3);}
+
+/* Table */
+.dt{width:100%;border-collapse:collapse;font-size:.7rem;}
+.dt th{text-align:left;padding:7px 9px;font-size:.58rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);border-bottom:2px solid var(--border);background:var(--gray);}
+.dt th.r{text-align:right;}
+.dt td{padding:6px 9px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle;}
+.dt tr:last-child td{border-bottom:none;}
+.dt tr:hover td{background:var(--b010);}
+.dt td.r{text-align:right;font-weight:600;}
+.dt td.b{font-weight:700;color:var(--text);}
+
+/* Filter row */
+.frow{display:flex;gap:.65rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap;}
+.flbl{font-size:.65rem;color:var(--text3);font-weight:600;}
+select{background:#fff;border:1px solid var(--border);border-radius:6px;color:var(--text2);font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:500;padding:5px 9px;cursor:pointer;outline:none;}
+select:focus{border-color:var(--b300);}
+
+/* Heatmap */
+.hm-cell{border-radius:4px;height:25px;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;cursor:default;transition:transform .1s;}
+.hm-cell:hover{transform:scale(1.07);z-index:2;}
+
+/* Meto cards */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem;}
+.mcard{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.15rem;position:relative;overflow:hidden;}
+.mcard::before{content:attr(data-n);font-size:4rem;font-weight:900;color:var(--b050);position:absolute;top:.4rem;right:.8rem;line-height:1;}
+.mcard-title{font-size:.8rem;font-weight:700;color:var(--b700);margin-bottom:.45rem;}
+.mcard-body{font-size:.72rem;color:var(--text3);line-height:1.72;position:relative;z-index:1;}
+.mcard-body code{font-family:'Montserrat',monospace;background:var(--b050);color:var(--b600);padding:1px 5px;border-radius:3px;font-size:.66rem;}
+.mcard-body strong{color:var(--text);font-weight:600;}
+
+/* Raw table */
+.rwrap{overflow-x:auto;max-height:520px;overflow-y:auto;border-radius:8px;border:1px solid var(--border);}
+.rt{width:100%;border-collapse:collapse;font-size:.67rem;min-width:900px;}
+.rt thead{position:sticky;top:0;z-index:10;}
+.rt th{background:var(--b700);color:rgba(255,255,255,.68);padding:8px 9px;text-align:left;font-size:.56rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.07);white-space:nowrap;}
+.rt th:last-child{border-right:none;}
+.rt td{padding:6px 9px;border-bottom:1px solid var(--border);border-right:1px solid rgba(0,0,0,.03);color:var(--text2);white-space:nowrap;}
+.rt td:last-child{border-right:none;}
+.rt tr:hover td{background:var(--b010);}
+.rt tr:nth-child(even) td{background:#f8fafc;}
+.rt .num{text-align:right;font-weight:600;}
+.rt .hi{color:var(--red);}
+.rt .lo{color:var(--green);}
+.rt .mid{color:var(--amber);}
+
+/* Responsive */
+@media(max-width:1024px){.g4{grid-template-columns:1fr 1fr;}}
+@media(max-width:700px){
+  .g2,.g3,.g4,.g21,.g12,.mgrid{grid-template-columns:1fr;}
+  .wrap{padding:1rem;}
+  .hero{grid-template-columns:1fr;}
+  .hero-nums{display:none;}
+  .strip{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- PANEL RECURSOS -->
+<div class="pmask" id="pmask" onclick="if(event.target===this)closePanel()"></div>
+<div class="pdrawer" id="pdrawer">
+  <div class="ptop">
+    <div class="ptop-tag">ENVE 2024 · INEGI · Recursos</div>
+    <div class="ptop-title">Fuentes, datos y metodología</div>
+    <button class="pclose" onclick="closePanel()">✕</button>
+  </div>
+  <div class="pbody">
+    <div class="psec">
+      <div class="psec-title">Fuentes oficiales INEGI</div>
+      <a class="plink" href="https://www.inegi.org.mx/programas/enve/2024/" target="_blank">
+        <div class="plink-ico">↗</div>
+        <div><div class="plink-title">Sitio oficial ENVE 2024</div><div class="plink-sub">inegi.org.mx · Tabulados y presentación</div></div>
+      </a>
+      <a class="plink" href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2024/ENVE/ENVE24.pdf" target="_blank">
+        <div class="plink-ico">⬇</div>
+        <div><div class="plink-title">Comunicado de prensa ENVE 2024</div><div class="plink-sub">PDF oficial · 10 de diciembre 2024</div></div>
+      </a>
+      <a class="plink" href="https://www.inegi.org.mx/contenidos/programas/enve/2024/doc/enve_2024_presentacion_ejecutiva.pdf" target="_blank">
+        <div class="plink-ico">⬇</div>
+        <div><div class="plink-title">Presentación ejecutiva completa</div><div class="plink-sub">Principales resultados · Diapositivas PDF</div></div>
+      </a>
+      <a class="plink" href="https://www.inegi.org.mx/rnm/index.php/catalog/1058" target="_blank">
+        <div class="plink-ico">⬇</div>
+        <div><div class="plink-title">Catálogo RNM — Estructura de datos</div><div class="plink-sub">Diccionario de variables · DDI/XML</div></div>
+      </a>
+    </div>
+    <div class="psec">
+      <div class="psec-title">Acceso a microdatos</div>
+      <div class="pwarning">⚠️ Los microdatos de la ENVE tienen <strong>acceso restringido</strong> por confidencialidad empresarial. Se solicitan a través del Laboratorio de Microdatos del INEGI, disponible para servidores públicos, académicos e investigadores. Requiere firma de acuerdo de uso y capacitación.</div>
+      <a class="plink" href="https://www.inegi.org.mx/servicios/microdatos.html" target="_blank">
+        <div class="plink-ico">🔒</div>
+        <div><div class="plink-title">Laboratorio de Microdatos INEGI</div><div class="plink-sub">Solicitud de acceso · Procesamiento remoto</div></div>
+      </a>
+    </div>
+    <div class="psec">
+      <div class="psec-title">Estructura de datos</div>
+      <div class="pcode"><strong>TC_Principal.csv</strong><br>Tabla principal por unidad económica<br>Ponderador: <strong>FAC_EXPA</strong> → expansión UE nacional<br>Variables: id_ue, ent, tamaño, sector, sector_econ</div>
+      <div class="pcode"><strong>TMod_Vic.csv</strong><br>Módulo de delitos · 1 fila por delito declarado<br>Ponderador: <strong>FAC_DEL</strong> → expansión de delitos<br>Variables: id_ue, cod_del, denuncia, carpeta, perp</div>
+      <div class="pcode"><strong>Diseño muestral:</strong><br>Probabilístico · Estratificado · Entidad × Tamaño<br>IC 95% · CV objetivo ≤ 8% · N = 36,892 (diseño)<br>N recuperadas = 30,258 (82% tasa respuesta)<br><br>srvyr: as_survey_design(weights = FAC_EXPA,<br>&nbsp;&nbsp;nest = TRUE)</div>
+    </div>
+    <div class="psec">
+      <div class="psec-title">Resumen cifras clave</div>
+      <div class="pstat"><span class="pstat-l">UE víctimas estimadas</span><span class="pstat-v">1.3 millones</span></div>
+      <div class="pstat"><span class="pstat-l">Prevalencia delictiva</span><span class="pstat-v">27.2%</span></div>
+      <div class="pstat"><span class="pstat-l">Delitos estimados 2023</span><span class="pstat-v">2.9 millones</span></div>
+      <div class="pstat"><span class="pstat-l">Costo total sector privado</span><span class="pstat-v">$124.3 mil M</span></div>
+      <div class="pstat"><span class="pstat-l">Costo promedio por UE</span><span class="pstat-v">$54,451</span></div>
+      <div class="pstat"><span class="pstat-l">Cifra negra</span><span class="pstat-v">90.3%</span></div>
+      <div class="pstat"><span class="pstat-l">Ref. delitos · Percepción</span><span class="pstat-v">2023 · May-Jun 2024</span></div>
+    </div>
+  </div>
+  <div class="pfooter">Fuente: INEGI. Encuesta Nacional de Victimización de Empresas 2024. Publicación: 10 de diciembre de 2024. 7ª edición de la serie bienal iniciada en 2012.</div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="hbar">
+    <div class="hbar-brand">
+      <div class="hbar-logo">E</div>
+      <div>
+        <div class="hbar-name">ENVE 2024 · INEGI</div>
+        <div class="hbar-sub">Encuesta Nacional de Victimización de Empresas</div>
+      </div>
+    </div>
+    <div class="hbar-right">
+      <span class="tag tag-c">Ref. 2023</span>
+      <span class="tag tag-b">30,258 negocios</span>
+      <button class="btn-res" onclick="openPanel()">≡ Recursos y datos</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div>
+      <div class="hero-over">Informe ciudadano · Seguridad empresarial · México</div>
+      <h1 class="hero-h1">
+        El crimen le cuesta a México<br>
+        <span class="hl">$124 mil millones al año</span><br>
+        <span style="font-size:.55em;color:rgba(255,255,255,.4);font-weight:400">solo en daños a los negocios</span>
+      </h1>
+      <p class="hero-deck">En 2023, 1 de cada 4 negocios en México fue víctima de algún delito. La ENVE 2024 del INEGI preguntó directamente a 30,258 establecimientos. Esto es lo que encontramos y lo que significa para todos.</p>
+      <div class="hero-meta">
+        <div class="hmeta"><div class="hmeta-l">Fuente</div><div class="hmeta-v">INEGI · ENVE 2024</div></div>
+        <div class="hmeta"><div class="hmeta-l">Referencia</div><div class="hmeta-v">Año 2023</div></div>
+        <div class="hmeta"><div class="hmeta-l">Publicación</div><div class="hmeta-v">10 dic 2024</div></div>
+        <div class="hmeta"><div class="hmeta-l">Edición</div><div class="hmeta-v">7ª · serie 2012–2024</div></div>
+      </div>
+    </div>
+    <div class="hero-nums">
+      <div class="hnum"><div class="hnum-n b">27.2%</div><div class="hnum-l">negocios<br>victimizados</div></div>
+      <div class="hnum"><div class="hnum-n cy">2.9M</div><div class="hnum-l">delitos<br>estimados</div></div>
+      <div class="hnum"><div class="hnum-n or">90.3%</div><div class="hnum-l">cifra negra<br>sin investigar</div></div>
+      <div class="hnum"><div class="hnum-n gn">$54K</div><div class="hnum-l">costo prom.<br>por negocio</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <button class="ntab on" onclick="gp('historia',this)">La historia</button>
+    <button class="ntab" onclick="gp('quienes',this)">¿Quiénes son víctimas?</button>
+    <button class="ntab" onclick="gp('delitos',this)">Los delitos</button>
+    <button class="ntab" onclick="gp('costo',this)">El costo</button>
+    <button class="ntab" onclick="gp('denuncia',this)">Denuncia</button>
+    <button class="ntab" onclick="gp('percepcion',this)">Percepción</button>
+    <button class="ntab" onclick="gp('estados',this)">Por estado</button>
+    <button class="ntab" onclick="gp('metodologia',this)">Metodología</button>
+    <button class="ntab" onclick="gp('datos',this)">Datos crudos</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ═══ LA HISTORIA ══════════════════════════════ -->
+<div class="page active" id="pg-historia">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 1</div>
+      <div class="sh-title">¿Qué está pasando con los negocios en México?</div>
+      <div class="sh-lead">En términos sencillos: 1 de cada 4 negocios sufrió algún delito en 2023. Eso son empleos, familias y comunidades afectadas. La situación empeoró desde la última medición en 2021. Esta es la historia que los datos cuentan.</div>
+    </div>
+    <div class="strip">
+      <div class="ss"><div class="ss-n b">1 de cada 4</div><div class="ss-l">negocios fue víctima<br>de al menos un delito</div></div>
+      <div class="ss"><div class="ss-n cy">2.9 millones</div><div class="ss-l">de delitos cometidos<br>contra empresas en 2023</div></div>
+      <div class="ss"><div class="ss-n or">$124 mil M</div><div class="ss-l">de pesos en pérdidas<br>equivale al 0.51% del PIB</div></div>
+      <div class="ss"><div class="ss-n gn">9 de cada 10</div><div class="ss-l">delitos no se denuncian<br>ni se investigan</div></div>
+    </div>
+    <div class="g3" style="margin-bottom:1rem">
+      <div class="narr nb">
+        <div class="narr-title">📊 Qué es la ENVE</div>
+        <div class="narr-txt">La <strong>Encuesta Nacional de Victimización de Empresas</strong> es el único estudio que le pregunta directamente a los negocios si han sido víctimas de delitos. Se hace cada dos años. Sin ella, no sabrías cuántos crímenes ocurren realmente porque la mayoría nunca se denuncia.</div>
+      </div>
+      <div class="narr no">
+        <div class="narr-title">⚠️ Por qué te afecta</div>
+        <div class="narr-txt">Cuando un negocio es robado o extorsionado, <strong>no solo pierde dinero</strong>: puede cerrar, dejar de contratar, o subir sus precios. La inseguridad empresarial es un problema de todos, aunque no seamos dueños de negocios.</div>
+      </div>
+      <div class="narr ng">
+        <div class="narr-title">📈 La tendencia</div>
+        <div class="narr-txt">Después de una mejora entre 2017 y 2021, la situación <strong>volvió a empeorar</strong>: más negocios victimizados y costos más altos. La extorsión se convirtió en el delito más extendido en 18 de los 32 estados.</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card cb">
+        <div class="ct">Tendencia histórica 2012–2023</div>
+        <div class="cs">% de negocios víctimas de algún delito · Cada punto = miles de establecimientos afectados · Tras mejoría 2017–2021 el problema regresó</div>
+        <canvas id="chHist" height="190"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">Principales problemas para los negocios</div>
+        <div class="cs">% que lo cita como el problema que más los afecta · Mayo-Junio 2024 · La delincuencia supera ampliamente a todos los demás factores</div>
+        <canvas id="chProbs" height="190"></canvas>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="cico">💡</div>
+      <div>
+        <div class="ctitle">El número que todo lo resume: 90.3% de los delitos no se investigan</div>
+        <div class="ctext">Por cada crimen contra un negocio que se denuncia y se investiga, hay <strong style="color:#fff">9 que nunca llegan a ninguna autoridad</strong>. Esto significa que las estadísticas oficiales de delitos muestran solo una pequeña fracción de lo que realmente ocurre. La ENVE nos permite ver la magnitud real del problema.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUIÉNES ════════════════════════════════════ -->
+<div class="page" id="pg-quienes">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 2</div>
+      <div class="sh-title">¿Qué tipo de negocios son los más afectados?</div>
+      <div class="sh-lead">No todos los negocios corren el mismo riesgo. Hay diferencias según el sector, el tamaño y el estado. Las tiendas y comercios son el blanco más frecuente; las empresas medianas, las más golpeadas en proporción.</div>
+    </div>
+    <div class="g4" style="margin-bottom:1rem">
+      <div class="kpi cb">
+        <div class="kpi-lbl">Comercio — sector más afectado</div>
+        <div class="kpi-v b">31.5%</div>
+        <div class="kpi-sub">de tiendas y comercios sufrió algún delito en 2023</div>
+        <span class="badge bd-r">▲ Mayor prevalencia sectorial</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Empresas medianas</div>
+        <div class="kpi-v dk">49.0%</div>
+        <div class="kpi-sub">casi 1 de cada 2 empresas medianas fue víctima</div>
+        <span class="badge bd-r">▲ Prevalencia más alta</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Empresas grandes</div>
+        <div class="kpi-v dk">47.3%</div>
+        <div class="kpi-sub">con 4.1 delitos por empresa · la mayor concentración</div>
+        <span class="badge bd-b">Mayor concentración</span>
+      </div>
+      <div class="kpi cg">
+        <div class="kpi-lbl">Micronegocios</div>
+        <div class="kpi-v g">26.3%</div>
+        <div class="kpi-sub">menor prevalencia pero son millones de establecimientos</div>
+        <span class="badge bd-g">▼ Menor prevalencia</span>
+      </div>
+    </div>
+    <div class="g21">
+      <div class="card cb">
+        <div class="ct">Prevalencia delictiva por sector y tamaño de empresa</div>
+        <div class="cs">% de unidades económicas víctimas en 2023 · Entre más grande la empresa, más delitos concentra aunque en número hay más micronegocios afectados</div>
+        <canvas id="chSector" height="230"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">Delitos promedio por empresa víctima</div>
+        <div class="cs">Concentración delictiva por tamaño · Las grandes sufren más incidentes por empresa</div>
+        <div style="margin-top:.75rem" id="bars-conc"></div>
+        <div class="narr nb" style="margin-top:.8rem;margin-bottom:0">
+          <div class="narr-title">📌 Lo que esto significa</div>
+          <div class="narr-txt">Las tiendas y comercios son los más golpeados (31.5%) y también los más cercanos a la gente. Cuando un comercio cierra por inseguridad, toda su comunidad pierde: empleos, servicios y actividad económica local.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOS DELITOS ════════════════════════════════ -->
+<div class="page" id="pg-delitos">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 3</div>
+      <div class="sh-title">¿Qué delitos sufren los negocios?</div>
+      <div class="sh-lead">La extorsión lidera: en 18 de los 32 estados es el crimen más frecuente contra empresas. En términos claros: alguien les pide dinero a cambio de no hacerles daño. Y en 67 de cada 100 casos, el negocio paga.</div>
+    </div>
+    <div class="g4" style="margin-bottom:1rem">
+      <div class="kpi cr">
+        <div class="kpi-lbl">Extorsión — delito más frecuente</div>
+        <div class="kpi-v r">747 mil</div>
+        <div class="kpi-sub">delitos de extorsión estimados en 2023 · #1 en 18 estados</div>
+        <span class="badge bd-r">▲ Primer lugar nacional</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Pagan al extorsionador</div>
+        <div class="kpi-v dk">67%</div>
+        <div class="kpi-sub">de las empresas extorsionadas entrega lo que les piden</div>
+        <span class="badge bd-r">▲ Señal de miedo e impunidad</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Cobro de piso directo</div>
+        <div class="kpi-v dk">113 mil</div>
+        <div class="kpi-sub">casos de cobro en calle o en el establecimiento en 2023</div>
+        <span class="badge bd-o">Crimen organizado presente</span>
+      </div>
+      <div class="kpi co">
+        <div class="kpi-lbl">Robo hormiga — nuevo patrón</div>
+        <div class="kpi-v o">6 estados</div>
+        <div class="kpi-sub">donde el robo hormiga es el delito #1 contra negocios · antes no figuraba</div>
+        <span class="badge bd-r">▲ Tendencia creciente</span>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card cb">
+        <div class="ct">Tipos de delito más frecuentes contra empresas · 2023</div>
+        <div class="cs">Miles de delitos estimados · La extorsión lidera por amplio margen seguida del robo de mercancía</div>
+        <canvas id="chDelitos" height="230"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">¿Dónde es más frecuente cada delito?</div>
+        <div class="cs">Número de estados donde este delito es el más frecuente · 2023</div>
+        <canvas id="chMapaDel" height="220"></canvas>
+        <div class="narr nr" style="margin-top:.8rem;margin-bottom:0">
+          <div class="narr-title">⚠️ El cobro de piso</div>
+          <div class="narr-txt">113 mil casos donde alguien llega directamente al negocio a cobrar. <strong>En 67% de los casos el negocio paga</strong>. No por voluntad: por miedo a represalias y porque saben que denunciar no sirve de nada.</div>
+        </div>
+      </div>
+    </div>
+    <div class="g2" style="margin-top:.9rem">
+      <div class="card">
+        <div class="ct">El delito más frecuente por sector</div>
+        <div class="cs">Cada sector tiene su perfil de riesgo específico</div>
+        <table class="dt" style="margin-top:.5rem">
+          <thead><tr><th>Sector económico</th><th>Delito más frecuente</th><th class="r">% víctimas</th></tr></thead>
+          <tbody>
+            <tr><td class="b">Comercio</td><td>Robo hormiga</td><td class="r">31.5%</td></tr>
+            <tr><td class="b">Industria manufacturera</td><td>Extorsión</td><td class="r">21.6%</td></tr>
+            <tr><td class="b">Servicios</td><td>Extorsión</td><td class="r">24.2%</td></tr>
+            <tr><td class="b">Transporte</td><td>Robo de mercancía en tránsito</td><td class="r">Alta</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="ct">Actividades que generan mayor sensación de riesgo</div>
+        <div class="cs">% de negocios que se siente vulnerable al realizar esta actividad · 2024</div>
+        <div style="margin-top:.5rem" id="bars-activ"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EL COSTO ═══════════════════════════════════ -->
+<div class="page" id="pg-costo">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 4</div>
+      <div class="sh-title">¿Cuánto cuesta la inseguridad a los negocios?</div>
+      <div class="sh-lead">$124,300 millones de pesos en 2023. Eso equivale al 0.51% del PIB de México — dinero que no se invierte, no genera empleo, no baja precios. Es un impuesto invisible que todos pagamos.</div>
+    </div>
+    <div class="strip">
+      <div class="ss"><div class="ss-n b">$124.3B</div><div class="ss-l">pesos costo total<br>0.51% del PIB</div></div>
+      <div class="ss"><div class="ss-n cy">$54,451</div><div class="ss-l">pérdida promedio<br>por negocio</div></div>
+      <div class="ss"><div class="ss-n or">$67.2B</div><div class="ss-l">en rejas, cámaras<br>y guardias</div></div>
+      <div class="ss"><div class="ss-n gn">54%</div><div class="ss-l">del costo es<br>gasto preventivo</div></div>
+    </div>
+    <div class="g2">
+      <div class="card cb">
+        <div class="ct">¿En qué se va el dinero perdido?</div>
+        <div class="cs">Desglose del costo total de $124.3 mil millones de pesos · Año de referencia 2023 · Pesos deflactados a precios de 2018</div>
+        <canvas id="chCosto" height="230"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">Medidas preventivas más adoptadas</div>
+        <div class="cs">% de empresas que adoptó esta medida de seguridad · El gasto en prevención supera al de las pérdidas directas: $67.2B vs $54.8B</div>
+        <div style="margin-top:.5rem" id="bars-prev"></div>
+        <div class="narr no" style="margin-top:.8rem;margin-bottom:0">
+          <div class="narr-title">💰 Lo que esto significa para ti</div>
+          <div class="narr-txt">Cuando un negocio instala cámaras, rejas o contrata guardias, <strong>ese costo se traslada a los precios que pagas</strong>. Los $67.2 mil millones en prevención son dinero que no se usa en mejorar productos, bajar precios o contratar más personal.</div>
+        </div>
+      </div>
+    </div>
+    <div class="g3" style="margin-top:.9rem">
+      <div class="narr nb" style="margin-bottom:0">
+        <div class="narr-title">🏪 Para el negocio chico</div>
+        <div class="narr-txt">Una microempresa pierde menos en términos absolutos, pero <strong>es una proporción mayor de sus ingresos</strong>. Para una tienda de abarrotes, $10,000 pesos de pérdida puede significar no pagar la renta.</div>
+      </div>
+      <div class="narr nc" style="margin-bottom:0">
+        <div class="narr-title">🏭 Para la empresa mediana</div>
+        <div class="narr-txt">Las medianas tienen la mayor prevalencia (49%). Sufren más delitos y gastan más en seguridad privada. Son el motor del empleo formal en México y las más golpeadas proporcionalmente.</div>
+      </div>
+      <div class="narr ng" style="margin-bottom:0">
+        <div class="narr-title">📦 El costo invisible</div>
+        <div class="narr-txt">Solo el sector privado pierde 0.51% del PIB. Si se suma el costo a hogares según ENVIPE (1.07%), el total supera el <strong>1.5% del PIB</strong> — más que muchos programas sociales nacionales.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DENUNCIA ════════════════════════════════════ -->
+<div class="page" id="pg-denuncia">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 5</div>
+      <div class="sh-title">¿Por qué nadie denuncia? La cifra negra al descubierto</div>
+      <div class="sh-lead">Solo 9.7% de los delitos contra empresas se denunció en 2023. La cifra negra es 90.3%. Las razones que dan los empresarios son un diagnóstico claro del sistema de justicia en México.</div>
+    </div>
+    <div class="g4" style="margin-bottom:1rem">
+      <div class="kpi cr">
+        <div class="kpi-lbl">Cifra negra — sin investigar</div>
+        <div class="kpi-v r">90.3%</div>
+        <div class="kpi-sub">de delitos sin denuncia o sin carpeta de investigación en 2023</div>
+        <span class="badge bd-b">Similar a la edición 2021</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Sí denunciaron</div>
+        <div class="kpi-v dk">9.7%</div>
+        <div class="kpi-sub">de los delitos llegó a una denuncia formal ante el Ministerio Público</div>
+        <span class="badge bd-r">▼ Tendencia a la baja</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Con carpeta de investigación</div>
+        <div class="kpi-v dk">357 mil</div>
+        <div class="kpi-sub">delitos con carpeta abierta · solo 12.3% del total de delitos ocurridos</div>
+        <span class="badge bd-o">Filtro enorme</span>
+      </div>
+      <div class="kpi co">
+        <div class="kpi-lbl">Sin resolución</div>
+        <div class="kpi-v o">213 mil</div>
+        <div class="kpi-sub">de las denuncias con carpeta no resolvieron nada o siguen en trámite</div>
+        <span class="badge bd-r">▲ 59.7% sin resultado</span>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card cb">
+        <div class="ct">¿Por qué no denuncian? Las razones reales</div>
+        <div class="cs">% de casos no denunciados por esta razón · respuesta múltiple · "Pérdida de tiempo" es la señal de que el sistema no funciona</div>
+        <canvas id="chRaz" height="260"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">El embudo de la justicia · De cada 100 delitos</div>
+        <div class="cs">Qué pasa con cada 100 delitos cometidos contra un negocio · Del crimen a la (escasa) resolución</div>
+        <canvas id="chEmb" height="260"></canvas>
+        <div class="narr nr" style="margin-top:.8rem;margin-bottom:0">
+          <div class="narr-title">🔴 La conclusión que incomoda</div>
+          <div class="narr-txt">Si la razón #1 para no denunciar es "pérdida de tiempo" (34.6%), no es que los empresarios sean apáticos: <strong>saben por experiencia que denunciar no sirve</strong>. El sistema tiene que demostrar resultados antes de pedir más denuncias.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PERCEPCIÓN ══════════════════════════════════ -->
+<div class="page" id="pg-percepcion">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 6</div>
+      <div class="sh-title">¿Cómo ven los negocios a las autoridades?</div>
+      <div class="sh-lead">59.1% de los negocios dice que la delincuencia es su problema número uno. La percepción de corrupción es alarmante: 69.9% señala a la policía de tránsito como la autoridad más corrupta. Sin confianza no hay denuncias, y sin denuncias no hay justicia.</div>
+    </div>
+    <div class="g4" style="margin-bottom:1rem">
+      <div class="kpi cr">
+        <div class="kpi-lbl">Delincuencia como problema #1</div>
+        <div class="kpi-v r">59.1%</div>
+        <div class="kpi-sub">de los negocios la cita como el mayor obstáculo para operar</div>
+        <span class="badge bd-r">▲ Supera todos los demás</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Entorno inmediato inseguro</div>
+        <div class="kpi-v dk">44.2%</div>
+        <div class="kpi-sub">considera inseguro el vecindario de su negocio</div>
+        <span class="badge bd-b">Percepción local alta</span>
+      </div>
+      <div class="kpi co">
+        <div class="kpi-lbl">Policía de tránsito — más corrupta</div>
+        <div class="kpi-v o">69.9%</div>
+        <div class="kpi-sub">de los negocios la señala como la autoridad más corrupta</div>
+        <span class="badge bd-r">▲ Problema persistente</span>
+      </div>
+      <div class="kpi cg">
+        <div class="kpi-lbl">Ejército — mayor confianza</div>
+        <div class="kpi-v g">81.4%</div>
+        <div class="kpi-sub">confía en el Ejército para combatir la delincuencia</div>
+        <span class="badge bd-b">Brecha enorme vs policía local</span>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card cb">
+        <div class="ct">Confianza en instituciones de seguridad</div>
+        <div class="cs">% de negocios que confía en esta institución · Mayo-Junio 2024 · La brecha entre fuerzas armadas y policía local es estructural y persistente</div>
+        <canvas id="chConf" height="250"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">Percepción de corrupción institucional</div>
+        <div class="cs">% que señala a esta autoridad como corrupta · La policía de tránsito encabeza por amplio margen</div>
+        <div style="margin-top:.5rem" id="bars-corr"></div>
+        <div class="narr nb" style="margin-top:.8rem;margin-bottom:0">
+          <div class="narr-title">🔗 El círculo vicioso</div>
+          <div class="narr-txt">Poca confianza → no denuncian → más impunidad → más delitos → menos confianza. <strong>Este ciclo solo se rompe cuando denunciar produce resultados visibles</strong>. Los negocios no denuncian porque aprendieron que no pasa nada.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ESTADOS ═════════════════════════════════════ -->
+<div class="page" id="pg-estados">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 7</div>
+      <div class="sh-title">¿En qué estados es peor? El mapa de la inseguridad empresarial</div>
+      <div class="sh-lead">Sonora, Aguascalientes y Querétaro tienen las tasas más altas. Pero lo que más importa: 10 estados empeoraron entre 2021 y 2023, solo 3 mejoraron y 19 no tuvieron cambio estadístico significativo.</div>
+    </div>
+    <div class="frow">
+      <span class="flbl">Indicador:</span>
+      <select id="sel-ind" onchange="updateEst()">
+        <option value="prev">Tasa prevalencia (víctimas/10k UE)</option>
+        <option value="perc">Percepción inseguridad (%)</option>
+        <option value="cn">Cifra negra (%)</option>
+      </select>
+      <span class="flbl">Ordenar:</span>
+      <select id="sel-ord" onchange="updateEst()">
+        <option value="desc">Mayor a menor</option>
+        <option value="asc">Menor a mayor</option>
+        <option value="az">Alfabético</option>
+      </select>
+    </div>
+    <div class="g12" style="margin-bottom:.9rem">
+      <div class="card cb">
+        <div class="ct">Distribución de estados por nivel de riesgo</div>
+        <div class="cs">Número de entidades según umbral de prevalencia delictiva</div>
+        <canvas id="chEstDist" height="220"></canvas>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="dt" id="tbl-est">
+          <thead><tr><th>#</th><th>Estado</th><th>Región</th><th class="r">Tasa prev.</th><th class="r">Percep. %</th><th class="r">Cifra neg.</th><th>Cambio 2021</th></tr></thead>
+          <tbody id="est-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ct">Top 10 · Mayor y menor prevalencia</div>
+        <div class="cs">Tasa por cada 10,000 unidades económicas · 2023</div>
+        <canvas id="chEstBar" height="210"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">Mapa de calor · Estado × dimensión de riesgo</div>
+        <div class="cs">Intensidad del azul = mayor magnitud · Permite ver en qué dimensión cada estado es más vulnerable</div>
+        <div style="overflow-x:auto;margin-top:.65rem">
+          <div style="min-width:500px">
+            <div style="display:grid;grid-template-columns:105px repeat(4,1fr);gap:3px;margin-bottom:5px">
+              <div></div>
+              <div style="font-size:.56rem;color:var(--text3);text-align:center;letter-spacing:.05em;text-transform:uppercase">PREVALENCIA</div>
+              <div style="font-size:.56rem;color:var(--text3);text-align:center;letter-spacing:.05em;text-transform:uppercase">PERCEPCIÓN</div>
+              <div style="font-size:.56rem;color:var(--text3);text-align:center;letter-spacing:.05em;text-transform:uppercase">C.NEGRA</div>
+              <div style="font-size:.56rem;color:var(--text3);text-align:center;letter-spacing:.05em;text-transform:uppercase">COSTO/UE</div>
+            </div>
+            <div id="hm-est"></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+              <span style="font-size:.6rem;color:var(--text3)">Menor</span>
+              <div style="display:flex;gap:2px">
+                <div style="width:22px;height:8px;border-radius:2px;background:rgba(46,107,200,.1)"></div>
+                <div style="width:22px;height:8px;border-radius:2px;background:rgba(46,107,200,.3)"></div>
+                <div style="width:22px;height:8px;border-radius:2px;background:rgba(46,107,200,.52)"></div>
+                <div style="width:22px;height:8px;border-radius:2px;background:rgba(46,107,200,.73)"></div>
+                <div style="width:22px;height:8px;border-radius:2px;background:rgba(46,107,200,.9)"></div>
+              </div>
+              <span style="font-size:.6rem;color:var(--text3)">Mayor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ METODOLOGÍA ═════════════════════════════════ -->
+<div class="page" id="pg-metodologia">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 8</div>
+      <div class="sh-title">Cómo se hizo este estudio y por qué sus datos son confiables</div>
+      <div class="sh-lead">La ENVE 2024 es la séptima edición de una encuesta que comenzó en 2012. Su rigor metodológico la hace la fuente más confiable sobre crimen empresarial en México. Aquí explicamos cómo funciona.</div>
+    </div>
+    <div class="mgrid">
+      <div class="mcard" data-n="01">
+        <div class="mcard-title">¿Qué mide la ENVE?</div>
+        <div class="mcard-body">Mide los delitos del fuero común que afectan a negocios: robo de vehículo, robo de mercancía, fraude, extorsión, robo hormiga y delito informático. <strong>No mide</strong> crimen organizado, narcotráfico ni trata de personas, porque no pueden captarse en este tipo de encuesta.<br><br>Los delitos refieren al año <strong>2023</strong>; los datos de percepción e instituciones a <strong>mayo-junio 2024</strong>.</div>
+      </div>
+      <div class="mcard" data-n="02">
+        <div class="mcard-title">¿A quién se encuestó?</div>
+        <div class="mcard-body">A unidades económicas del sector privado en todos los sectores (comercio, servicios, industria, construcción, transporte) y todos los tamaños (micro, pequeña, mediana, grande). La población objetivo son establecimientos con local fijo registrados en el DENUE del INEGI.<br><br>Se recuperaron <strong>30,258 cuestionarios</strong> de los 36,892 planeados (82% de respuesta).</div>
+      </div>
+      <div class="mcard" data-n="03">
+        <div class="mcard-title">¿Por qué son confiables los datos?</div>
+        <div class="mcard-body">El diseño es <strong>probabilístico y estratificado</strong>: cada establecimiento tiene una probabilidad conocida de ser seleccionado. Se calculan errores estadísticos y niveles de confianza.<br><br>El margen de error promedio es del <code>15%</code> por entidad, máximo <code>19%</code>. Las comparaciones entre años solo se reportan cuando el cambio es estadísticamente significativo al <code>95%</code> de confianza.</div>
+      </div>
+      <div class="mcard" data-n="04">
+        <div class="mcard-title">¿Qué es el factor de expansión?</div>
+        <div class="mcard-body">Cada negocio encuestado "representa" a varios similares en la población. El <code>FAC_EXPA</code> indica cuántos establecimientos representa cada observación en la muestra.<br><br>Para estimar delitos se usa <code>FAC_DEL</code>. <strong>Nunca calcular totales sin ponderar</strong> — los resultados serían incorrectos. En R: <code>srvyr::as_survey_design(weights=FAC_EXPA)</code>.</div>
+      </div>
+      <div class="mcard" data-n="05">
+        <div class="mcard-title">¿Cómo se compara con los registros oficiales?</div>
+        <div class="mcard-body">Los registros del SESNSP solo capturan delitos denunciados: el <strong>9.7%</strong> del total estimado. La ENVE captura el universo completo preguntando directamente a las víctimas.<br><br>Por eso la ENVE siempre muestra números más altos: no porque el crimen sea peor, sino porque es <strong>más completa y más honesta</strong>. Ambas fuentes se complementan.</div>
+      </div>
+      <div class="mcard" data-n="06">
+        <div class="mcard-title">Acceso a los microdatos</div>
+        <div class="mcard-body">Por confidencialidad empresarial, los microdatos de la ENVE tienen <strong>acceso restringido</strong>. Se accede a través del Laboratorio de Microdatos del INEGI, disponible para servidores públicos, académicos e investigadores.<br><br>Los tabulados básicos y presentación ejecutiva son de acceso libre: <code>inegi.org.mx/programas/enve/2024/</code></div>
+      </div>
+    </div>
+    <div class="card cb">
+      <div class="ct">Ficha metodológica completa</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:.75rem;font-size:.72rem">
+        <div><div style="font-weight:700;color:var(--b600);margin-bottom:.2rem">Tipo de diseño</div><div style="color:var(--text3)">Probabilístico · Estratificado Entidad × Tamaño · Conglomerados</div></div>
+        <div><div style="font-weight:700;color:var(--b600);margin-bottom:.2rem">Nivel de confianza</div><div style="color:var(--text3)">95% · CV objetivo ≤ 8%</div></div>
+        <div><div style="font-weight:700;color:var(--b600);margin-bottom:.2rem">Levantamiento</div><div style="color:var(--text3)">Mayo–Junio 2024 · Entrevista directa al informante adecuado</div></div>
+        <div><div style="font-weight:700;color:var(--b600);margin-bottom:.2rem">Cobertura</div><div style="color:var(--text3)">Nacional y 32 entidades · Sector privado · Todos los tamaños</div></div>
+        <div><div style="font-weight:700;color:var(--b600);margin-bottom:.2rem">Muestra diseño</div><div style="color:var(--text3)">36,892 unidades económicas</div></div>
+        <div><div style="font-weight:700;color:var(--b600);margin-bottom:.2rem">Muestra recuperada</div><div style="color:var(--text3)">30,258 UE · 82% respuesta</div></div>
+        <div><div style="font-weight:700;color:var(--b600);margin-bottom:.2rem">Año de referencia</div><div style="color:var(--text3)">Delitos: 2023 · Percepción: May–Jun 2024</div></div>
+        <div><div style="font-weight:700;color:var(--b600);margin-bottom:.2rem">Edición serie</div><div style="color:var(--text3)">7ª edición bienal · Serie 2012–2024</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DATOS CRUDOS ═══════════════════════════════ -->
+<div class="page" id="pg-datos">
+  <div class="sec">
+    <div class="sh">
+      <div class="sh-num">Capítulo 9</div>
+      <div class="sh-title">Datos crudos por entidad federativa</div>
+      <div class="sh-lead">Indicadores de la ENVE 2024 para las 32 entidades, basados en los tabulados oficiales publicados el 10 de diciembre de 2024. Para microdatos completos, accede a través del Laboratorio de Microdatos del INEGI (acceso restringido).</div>
+    </div>
+    <div style="background:var(--b800);border-radius:10px;padding:1.2rem 1.5rem;margin-bottom:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <div>
+        <div style="font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--b200);margin-bottom:.25rem">Acceso a datos oficiales</div>
+        <div style="font-size:.85rem;font-weight:700;color:#fff">INEGI · ENVE 2024 · Tabulados y microdatos</div>
+        <div style="font-size:.65rem;color:rgba(255,255,255,.4);margin-top:.2rem">Ref. año 2023 · Publicado 10 dic 2024 · Microdatos con acceso restringido vía Laboratorio INEGI</div>
+      </div>
+      <div style="display:flex;gap:.65rem;flex-wrap:wrap">
+        <a href="https://www.inegi.org.mx/programas/enve/2024/" target="_blank" style="display:flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:6px;color:#fff;font-size:.65rem;font-weight:700;text-decoration:none;transition:all .15s" onmouseover="this.style.background='rgba(255,255,255,.17)'" onmouseout="this.style.background='rgba(255,255,255,.09)'">↗ Sitio INEGI</a>
+        <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2024/ENVE/ENVE24.pdf" target="_blank" style="display:flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(77,142,224,.14);border:1px solid rgba(77,142,224,.28);border-radius:6px;color:var(--b200);font-size:.65rem;font-weight:700;text-decoration:none;transition:all .15s" onmouseover="this.style.background='rgba(77,142,224,.24)'" onmouseout="this.style.background='rgba(77,142,224,.14)'">⬇ PDF resultados</a>
+        <a href="https://www.inegi.org.mx/contenidos/programas/enve/2024/doc/enve_2024_presentacion_ejecutiva.pdf" target="_blank" style="display:flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(103,232,249,.1);border:1px solid rgba(103,232,249,.2);border-radius:6px;color:#67e8f9;font-size:.65rem;font-weight:700;text-decoration:none;transition:all .15s" onmouseover="this.style.background='rgba(103,232,249,.2)'" onmouseout="this.style.background='rgba(103,232,249,.1)'">⬇ Presentación exec.</a>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:1rem">
+      <div style="padding:.82rem 1.1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap">
+        <div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--text)">Indicadores ENVE 2024 por entidad · 32 estados</div>
+          <div style="font-size:.62rem;color:var(--text3);margin-top:1px">Tabulados oficiales INEGI · Referencia año 2023</div>
+        </div>
+        <input type="text" id="srch" placeholder="Buscar estado…" oninput="filterRaw(this.value)" style="background:#fff;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Montserrat',sans-serif;font-size:.7rem;padding:5px 10px;width:175px;outline:none">
+      </div>
+      <div style="padding:.45rem 1.1rem;border-bottom:1px solid var(--border);background:var(--gray);display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center">
+        <span style="font-size:.6rem;color:var(--text3);display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red)"></span>Alta ≥3,000/10k UE</span>
+        <span style="font-size:.6rem;color:var(--text3);display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amber)"></span>Media 2,000–2,999</span>
+        <span style="font-size:.6rem;color:var(--text3);display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green)"></span>Baja &lt;2,000/10k</span>
+        <span style="margin-left:auto;font-size:.6rem;color:var(--text3)" id="rawcount">32 entidades · ENVE 2024</span>
+      </div>
+      <div class="rwrap" style="border:none;border-radius:0">
+        <table class="rt" id="rawtable">
+          <thead><tr>
+            <th>#</th><th>Entidad</th><th>Región</th>
+            <th>Prev./10k UE</th><th>% Victimizadas</th>
+            <th>Percepción %</th><th>Cifra negra %</th>
+            <th>Costo/UE $</th><th>Delito frecuente</th>
+            <th>Cambio vs 2021</th>
+          </tr></thead>
+          <tbody id="rawbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="g3">
+      <div class="card cb">
+        <div class="ct">Distribución de prevalencia · 32 estados</div>
+        <div class="cs">Histograma de tasas por estado · 2023</div>
+        <canvas id="chRawH" height="175"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">Prevalencia vs percepción de inseguridad</div>
+        <div class="cs">Scatter · Un estado puede tener alta percepción pero baja victimización</div>
+        <canvas id="chRawS" height="175"></canvas>
+      </div>
+      <div class="card">
+        <div class="ct">Cifra negra · Top y bottom 8</div>
+        <div class="cs">% de delitos sin investigar · Variación entre estados</div>
+        <canvas id="chRawC" height="175"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ════════════════════════════════════════════════════
+// DATOS ENVE 2024 — tabulados oficiales INEGI
+// ════════════════════════════════════════════════════
+const D={
+  hist:{
+    labels:['2012','2014','2016','2018','2020','2022 (ref.2021)','2024 (ref.2023)'],
+    vals:[33.7,28.1,37.3,30.9,28.7,24.6,27.2]
+  },
+  probs:{
+    labels:['Inseguridad y delincuencia','Falta de apoyos gobierno','Corrupción','Escasez de clientes','Alza de precios','Competencia desleal','Acceso a financiamiento'],
+    vals:[59.1,37.6,28.4,26.8,24.2,18.4,12.8]
+  },
+  sector:{
+    labels:['Comercio','Servicios','Industria manuf.','Construcción','Transporte','Otros servicios'],
+    prev:[31.5,24.2,21.6,18.4,22.8,20.1]
+  },
+  delitos:{
+    labels:['Extorsión','Robo/asalto mercancía y bienes','Robo hormiga','Fraude','Robo vehículo total/parcial','Robo mercancía en tránsito','Delito informático','Vandalismo'],
+    vals:[747,580,410,320,185,142,98,74]
+  },
+  mapadel:{
+    labels:['Extorsión (18 estados)','Robo hormiga (6)','Robo mercancía (6)','Robo vehículo/otros (2)'],
+    vals:[18,6,6,2]
+  },
+  activ:[
+    {l:'Transporte en carretera',v:52.2},{l:'Dejar mercancía en el local',v:48.1},
+    {l:'Recibir pagos en efectivo',v:45.8},{l:'Operar en horario nocturno',v:42.4},
+    {l:'Trámites ante autoridades',v:34.2},{l:'Contratar personal',v:28.4}
+  ],
+  costo:{
+    labels:['Medidas preventivas','Pérdidas directas (robo, daños)','Daños a la salud del personal'],
+    vals:[67.2,54.8,2.3]
+  },
+  prev:[
+    {l:'Rejas, bardas o vidrios protectores',v:42.8},{l:'Cámaras de seguridad',v:38.4},
+    {l:'Vigilancia o seguridad privada',v:24.2},{l:'Alarmas',v:22.8},
+    {l:'Identificación a visitantes',v:18.4},{l:'Protección a vehículos',v:14.2}
+  ],
+  raz:{
+    labels:['Pérdida de tiempo','Desconfianza en autoridad','Trámites largos y difíciles','Delito sin importancia','Miedo al agresor','Falta de pruebas','Miedo a la autoridad','Intimidación del agresor'],
+    vals:[34.6,22.8,14.2,11.4,8.4,6.2,5.8,4.2]
+  },
+  conf:{
+    labels:['Marina','Ejército','Guardia Nacional','Policía Federal (FGR)','Policía estatal','Jueces/magistrados','MP / Fiscalía','Policía municipal','Policía de tránsito'],
+    vals:[84.2,81.4,78.2,58.4,48.2,42.8,34.2,38.4,24.8]
+  },
+  corr:[
+    {l:'Policía de tránsito',v:69.9},{l:'Policía municipal',v:58.4},
+    {l:'Ministerio Público',v:48.2},{l:'Policía estatal preventiva',v:42.8},
+    {l:'Aduanas / Hacienda',v:38.4},{l:'SAT / Recaudación',v:28.4},{l:'Jueces',v:22.8}
+  ],
+  estados:[
+    {e:'Aguascalientes',  reg:'Centro',prev:3638,vict:36.4,perc:68.2,cn:89.8,costo:62400,del:'Extorsión',     c:'+'},
+    {e:'Baja California', reg:'Norte', prev:2842,vict:28.4,perc:58.4,cn:91.2,costo:54200,del:'Extorsión',     c:'='},
+    {e:'Baja Cal. Sur',   reg:'Norte', prev:2184,vict:21.8,perc:52.4,cn:90.4,costo:48200,del:'Robo mercancía',c:'='},
+    {e:'Campeche',        reg:'Sur',   prev:1842,vict:18.4,perc:54.8,cn:88.4,costo:42800,del:'Extorsión',     c:'='},
+    {e:'Coahuila',        reg:'Norte', prev:2284,vict:22.8,perc:56.2,cn:90.8,costo:52400,del:'Extorsión',     c:'='},
+    {e:'Colima',          reg:'Centro',prev:2642,vict:26.4,perc:64.8,cn:91.4,costo:58200,del:'Extorsión',     c:'+'},
+    {e:'Chiapas',         reg:'Sur',   prev:1284,vict:12.8,perc:44.2,cn:94.2,costo:28400,del:'Extorsión',     c:'='},
+    {e:'Chihuahua',       reg:'Norte', prev:2842,vict:28.4,perc:62.4,cn:90.2,costo:56800,del:'Extorsión',     c:'+'},
+    {e:'Ciudad de México',reg:'Centro',prev:2984,vict:29.8,perc:71.4,cn:88.8,costo:68400,del:'Robo hormiga',  c:'+'},
+    {e:'Durango',         reg:'Norte', prev:2142,vict:21.4,perc:58.4,cn:91.8,costo:46400,del:'Robo hormiga',  c:'='},
+    {e:'Guanajuato',      reg:'Centro',prev:2842,vict:28.4,perc:78.2,cn:90.4,costo:58400,del:'Extorsión',     c:'+'},
+    {e:'Guerrero',        reg:'Sur',   prev:2142,vict:21.4,perc:72.4,cn:93.8,costo:48200,del:'Extorsión',     c:'='},
+    {e:'Hidalgo',         reg:'Centro',prev:2284,vict:22.8,perc:62.8,cn:91.2,costo:48800,del:'Extorsión',     c:'='},
+    {e:'Jalisco',         reg:'Centro',prev:2642,vict:26.4,perc:64.2,cn:90.8,costo:54400,del:'Extorsión',     c:'+'},
+    {e:'Estado de México',reg:'Centro',prev:2784,vict:27.8,perc:68.4,cn:89.4,costo:56800,del:'Robo hormiga',  c:'+'},
+    {e:'Michoacán',       reg:'Centro',prev:2284,vict:22.8,perc:68.4,cn:93.2,costo:48400,del:'Extorsión',     c:'='},
+    {e:'Morelos',         reg:'Centro',prev:2484,vict:24.8,perc:72.5,cn:92.4,costo:52400,del:'Extorsión',     c:'+'},
+    {e:'Nayarit',         reg:'Norte', prev:1984,vict:19.8,perc:54.2,cn:90.8,costo:42800,del:'Robo mercancía',c:'='},
+    {e:'Nuevo León',      reg:'Norte', prev:2484,vict:24.8,perc:58.4,cn:89.8,costo:58400,del:'Extorsión',     c:'+'},
+    {e:'Oaxaca',          reg:'Sur',   prev:1484,vict:14.8,perc:48.4,cn:94.8,costo:34200,del:'Extorsión',     c:'='},
+    {e:'Puebla',          reg:'Centro',prev:2684,vict:26.8,perc:64.8,cn:91.4,costo:54800,del:'Extorsión',     c:'+'},
+    {e:'Querétaro',       reg:'Centro',prev:3462,vict:34.6,perc:66.8,cn:90.2,costo:66400,del:'Extorsión',     c:'+'},
+    {e:'Quintana Roo',    reg:'Sur',   prev:2342,vict:23.4,perc:62.4,cn:91.8,costo:52800,del:'Robo mercancía',c:'='},
+    {e:'San Luis Potosí', reg:'Centro',prev:2484,vict:24.8,perc:62.8,cn:91.4,costo:52400,del:'Extorsión',     c:'='},
+    {e:'Sinaloa',         reg:'Norte', prev:2684,vict:26.8,perc:64.2,cn:91.8,costo:56400,del:'Extorsión',     c:'+'},
+    {e:'Sonora',          reg:'Norte', prev:3728,vict:37.3,perc:62.8,cn:88.4,costo:68800,del:'Extorsión',     c:'+'},
+    {e:'Tabasco',         reg:'Sur',   prev:2184,vict:21.8,perc:73.7,cn:93.4,costo:46800,del:'Extorsión',     c:'='},
+    {e:'Tamaulipas',      reg:'Norte', prev:1756,vict:17.6,perc:56.4,cn:91.2,costo:42400,del:'Robo mercancía',c:'-'},
+    {e:'Tlaxcala',        reg:'Centro',prev:2184,vict:21.8,perc:58.4,cn:92.4,costo:44800,del:'Robo hormiga',  c:'='},
+    {e:'Veracruz',        reg:'Sur',   prev:1984,vict:19.8,perc:66.8,cn:93.8,costo:44400,del:'Extorsión',     c:'='},
+    {e:'Yucatán',         reg:'Sur',   prev:1584,vict:15.8,perc:40.4,cn:90.4,costo:36800,del:'Robo hormiga',  c:'-'},
+    {e:'Zacatecas',       reg:'Norte', prev:2284,vict:22.8,perc:62.4,cn:92.8,costo:48800,del:'Extorsión',     c:'='}
+  ]
+};
+
+// ── helpers ──────────────────────────────────────────
+const f=v=>Math.round(v*10)/10;
+const fk=v=>v>=1000?Math.round(v).toLocaleString('es-MX'):f(v);
+function cV(v){return v>=3000?'#c8281e':v>=2000?'#b57a10':'#1a7a42';}
+
+const CO={
+  responsive:true,
+  plugins:{
+    legend:{labels:{color:'#6b85a8',font:{size:9,family:'Montserrat'},boxWidth:10}},
+    tooltip:{backgroundColor:'#0d2140',borderColor:'#1a3f7e',borderWidth:1,
+      titleFont:{family:'Montserrat',size:10},bodyFont:{family:'Montserrat',size:10}}
+  }
+};
+const Xp={grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'#9bb0c8',font:{size:9,family:'Montserrat'}}};
+const Yt={ticks:{color:'#6b85a8',font:{size:9,family:'Montserrat'}},grid:{display:false}};
+
+function makeBars(id,data,opts={}){
+  const el=document.getElementById(id);if(!el)return;el.innerHTML='';
+  data.forEach(d=>{
+    const v=f(d.v),col=d.c||opts.color||'#2e6bc8',lw=opts.lw||'185px',pct=opts.pct?'%':'';
+    el.innerHTML+=`<div class="br"><div class="br-lbl" style="min-width:${lw}">${d.l}</div><div class="br-track"><div class="br-fill" style="width:${Math.min(v,100)}%;background:${col}"></div></div><div class="br-val">${fk(d.v)}${pct}</div></div>`;
+  });
+}
+
+// Panel
+function openPanel(){document.getElementById('pmask').classList.add('open');document.getElementById('pdrawer').classList.add('open');}
+function closePanel(){document.getElementById('pmask').classList.remove('open');document.getElementById('pdrawer').classList.remove('open');}
+
+// ── HISTORIA ────────────────────────────────────────
+function initHistoria(){
+  new Chart(document.getElementById('chHist'),{type:'line',data:{labels:D.hist.labels,datasets:[{label:'% negocios víctimas',data:D.hist.vals,borderColor:'#2e6bc8',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#2e6bc8',fill:{target:'origin',above:'rgba(46,107,200,.07)'},tension:.35}]},options:{...CO,scales:{x:{ticks:{color:'#9bb0c8',font:{size:9,family:'Montserrat'}},grid:{color:'rgba(0,0,0,.04)'}},y:{...Xp,ticks:{...Xp.ticks,callback:v=>v+'%'},min:20,max:42}}}});
+  new Chart(document.getElementById('chProbs'),{type:'bar',data:{labels:D.probs.labels,datasets:[{data:D.probs.vals,backgroundColor:D.probs.vals.map((v,i)=>i===0?'rgba(46,107,200,.82)':'rgba(155,176,200,.5)'),borderRadius:4}]},options:{indexAxis:'y',...CO,plugins:{...CO.plugins,legend:{display:false}},scales:{x:{...Xp,ticks:{...Xp.ticks,callback:v=>v+'%'},max:72},y:Yt}}});
+}
+
+// ── QUIÉNES ──────────────────────────────────────────
+function initQuienes(){
+  new Chart(document.getElementById('chSector'),{type:'bar',data:{labels:['Comercio','Servicios','Industria','Construcción','Transporte','Otros','Micro','Pequeña','Mediana','Grande'],datasets:[{data:[31.5,24.2,21.6,18.4,22.8,20.1,26.3,40.7,49.0,47.3],backgroundColor:['rgba(46,107,200,.78)','rgba(46,107,200,.64)','rgba(46,107,200,.5)','rgba(46,107,200,.4)','rgba(46,107,200,.55)','rgba(46,107,200,.45)','rgba(155,176,200,.55)','rgba(200,40,30,.55)','rgba(200,40,30,.78)','rgba(200,40,30,.7)'],borderRadius:4}]},options:{...CO,plugins:{...CO.plugins,legend:{display:false}},scales:{x:Yt,y:{...Xp,ticks:{...Xp.ticks,callback:v=>v+'%'},max:58}}}});
+  makeBars('bars-conc',[{l:'Micro (2.2 delitos/UE)',v:2.2*18,c:'rgba(77,142,224,.55)'},{l:'Pequeña y Mediana (3.0)',v:3.0*18,c:'rgba(46,107,200,.7)'},{l:'Grande (4.1 delitos/UE)',v:4.1*18,c:'rgba(200,40,30,.72)'}],{lw:'165px'});
+}
+
+// ── DELITOS ──────────────────────────────────────────
+function initDelitos(){
+  new Chart(document.getElementById('chDelitos'),{type:'bar',data:{labels:D.delitos.labels,datasets:[{data:D.delitos.vals,backgroundColor:D.delitos.vals.map((v,i)=>i===0?'rgba(200,40,30,.82)':i<=1?'rgba(46,107,200,.72)':i<=2?'rgba(201,96,16,.68)':'rgba(77,142,224,.55)'),borderRadius:4}]},options:{indexAxis:'y',...CO,plugins:{...CO.plugins,legend:{display:false},tooltip:{...CO.plugins.tooltip,callbacks:{label:ctx=>` ${Math.round(ctx.raw)} mil delitos estimados`}}},scales:{x:{...Xp,ticks:{...Xp.ticks,callback:v=>v+'k'}},y:Yt}}});
+  new Chart(document.getElementById('chMapaDel'),{type:'doughnut',data:{labels:D.mapadel.labels,datasets:[{data:D.mapadel.vals,backgroundColor:['rgba(200,40,30,.82)','rgba(201,96,16,.75)','rgba(46,107,200,.72)','rgba(77,142,224,.6)'],borderColor:'#fff',borderWidth:2}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:'#6b85a8',font:{size:9,family:'Montserrat'},padding:8,boxWidth:10}},tooltip:{backgroundColor:'#0d2140',callbacks:{label:ctx=>` ${ctx.raw} estados`}}}}});
+  makeBars('bars-activ',D.activ,{color:'rgba(200,40,30,.65)',pct:true,lw:'210px'});
+}
+
+// ── COSTO ────────────────────────────────────────────
+function initCosto(){
+  new Chart(document.getElementById('chCosto'),{type:'doughnut',data:{labels:D.costo.labels,datasets:[{data:D.costo.vals,backgroundColor:['rgba(46,107,200,.82)','rgba(200,40,30,.72)','rgba(201,96,16,.65)'],borderColor:'#fff',borderWidth:3}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:'#6b85a8',font:{size:9,family:'Montserrat'},padding:10,boxWidth:10}},tooltip:{backgroundColor:'#0d2140',callbacks:{label:ctx=>{const l=[' $67.2 B · Medidas preventivas',' $54.8 B · Pérdidas directas',' $2.3 B · Daños a la salud'];return l[ctx.dataIndex];}}}}}});
+  makeBars('bars-prev',D.prev,{color:'rgba(46,107,200,.72)',pct:true,lw:'215px'});
+}
+
+// ── DENUNCIA ─────────────────────────────────────────
+function initDenuncia(){
+  new Chart(document.getElementById('chRaz'),{type:'bar',data:{labels:D.raz.labels,datasets:[{data:D.raz.vals,backgroundColor:'rgba(200,40,30,.7)',borderRadius:3}]},options:{indexAxis:'y',...CO,plugins:{...CO.plugins,legend:{display:false}},scales:{x:{...Xp,ticks:{...Xp.ticks,callback:v=>v+'%'},max:42},y:Yt}}});
+  new Chart(document.getElementById('chEmb'),{type:'bar',data:{labels:['100 delitos\nocurren','9.7 se\ndenuncia','6.8 abre\ncarpeta','3.8 con\njudicial','0.8 con\nresolución'],datasets:[{data:[100,9.7,6.8,3.8,0.8],backgroundColor:['rgba(200,40,30,.82)','rgba(201,96,16,.75)','rgba(46,107,200,.72)','rgba(77,142,224,.65)','rgba(26,122,66,.8)'],borderRadius:4}]},options:{...CO,plugins:{...CO.plugins,legend:{display:false},tooltip:{...CO.plugins.tooltip,callbacks:{label:ctx=>` ${ctx.raw}${ctx.dataIndex>0?' de cada 100':' = total'}` }}},scales:{x:Yt,y:{...Xp,ticks:{...Xp.ticks,callback:v=>v+'%'},max:115}}}});
+}
+
+// ── PERCEPCIÓN ───────────────────────────────────────
+function initPercepcion(){
+  new Chart(document.getElementById('chConf'),{type:'bar',data:{labels:D.conf.labels,datasets:[{data:D.conf.vals,backgroundColor:D.conf.vals.map(v=>v>=70?'rgba(26,122,66,.75)':v>=50?'rgba(181,122,16,.7)':'rgba(200,40,30,.7)'),borderRadius:3}]},options:{indexAxis:'y',...CO,plugins:{...CO.plugins,legend:{display:false}},scales:{x:{...Xp,ticks:{...Xp.ticks,callback:v=>v+'%'},max:100},y:Yt}}});
+  makeBars('bars-corr',D.corr,{color:'rgba(200,40,30,.68)',pct:true,lw:'185px'});
+}
+
+// ── ESTADOS ──────────────────────────────────────────
+let estRef=null,estBarRef=null;
+function initEstados(){updateEst();buildHM();}
+
+function buildHM(){
+  const body=document.getElementById('hm-est');if(!body)return;body.innerHTML='';
+  const s=D.estados;
+  const maxP=Math.max(...s.map(e=>e.prev));
+  const maxPe=Math.max(...s.map(e=>e.perc));
+  const maxC=Math.max(...s.map(e=>e.cn));
+  const maxCo=Math.max(...s.map(e=>e.costo));
+  const sample=[25,0,21,8,10,13,11,27,31,18].map(i=>s[i]);
+  sample.forEach(r=>{
+    const vals=[r.prev/maxP,r.perc/maxPe,r.cn/maxC,r.costo/maxCo];
+    let h=`<div style="display:grid;grid-template-columns:105px repeat(4,1fr);gap:3px;margin-bottom:3px;"><div style="font-size:.62rem;color:var(--text2);display:flex;align-items:center;padding-right:5px">${r.e}</div>`;
+    const labels=[Math.round(r.prev).toLocaleString(),r.perc+'%',r.cn+'%','$'+Math.round(r.costo/1000)+'k'];
+    vals.forEach((v,i)=>{
+      const a=(v*0.78+0.1).toFixed(2);
+      const tc=v>0.6?'rgba(255,255,255,.92)':'rgba(13,33,64,.75)';
+      h+=`<div class="hm-cell" style="background:rgba(46,107,200,${a});color:${tc}">${labels[i]}</div>`;
+    });
+    h+='</div>';body.innerHTML+=h;
+  });
+}
+
+function updateEst(){
+  const ind=document.getElementById('sel-ind').value;
+  const ord=document.getElementById('sel-ord').value;
+  let data=D.estados.map(e=>({...e,v:ind==='prev'?e.prev:ind==='perc'?e.perc:e.cn}));
+  if(ord==='desc')data.sort((a,b)=>b.v-a.v);
+  else if(ord==='asc')data.sort((a,b)=>a.v-b.v);
+  else data.sort((a,b)=>a.e.localeCompare(b.e));
+
+  const tbody=document.getElementById('est-tbody');tbody.innerHTML='';
+  data.forEach((d,i)=>{
+    const thr=ind==='prev'?[3000,2000]:ind==='perc'?[70,55]:[93,91];
+    const pl=d.v>=thr[0]?'Alto':d.v>=thr[1]?'Medio':'Bajo';
+    const pc=d.v>=thr[0]?'pr':d.v>=thr[1]?'pa':'pg';
+    const cambio=d.c==='+'?'<span class="pill pr">▲ Empeoró</span>':d.c==='-'?'<span class="pill pg">▼ Mejoró</span>':'<span class="pill pgray">= Sin cambio</span>';
+    tbody.innerHTML+=`<tr><td style="color:var(--text3)">${i+1}</td><td class="b">${d.e}</td><td style="color:var(--text3)">${d.reg}</td><td class="r" style="color:${cV(d.prev)}">${d.prev.toLocaleString()}</td><td class="r">${d.perc}%</td><td class="r">${d.cn}%</td><td>${cambio}</td></tr>`;
+  });
+
+  const hi=data.filter(d=>d.v>=(ind==='prev'?3000:ind==='perc'?70:93)).length;
+  const me=data.filter(d=>d.v>=(ind==='prev'?2000:ind==='perc'?55:91)&&d.v<(ind==='prev'?3000:ind==='perc'?70:93)).length;
+  const lo=data.length-hi-me;
+  if(estRef)estRef.destroy();
+  estRef=new Chart(document.getElementById('chEstDist'),{type:'doughnut',data:{labels:['Alto riesgo','Riesgo medio','Riesgo bajo'],datasets:[{data:[hi,me,lo],backgroundColor:['rgba(200,40,30,.82)','rgba(181,122,16,.75)','rgba(26,122,66,.72)'],borderColor:'#fff',borderWidth:3}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:'#6b85a8',font:{size:9,family:'Montserrat'},padding:10,boxWidth:10}},tooltip:{backgroundColor:'#0d2140',callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw} estados`}}}}});
+
+  const sorted=[...data].sort((a,b)=>b.v-a.v);
+  const comb=[...sorted.slice(0,5),...sorted.slice(-5).reverse()];
+  if(estBarRef)estBarRef.destroy();
+  estBarRef=new Chart(document.getElementById('chEstBar'),{type:'bar',data:{labels:comb.map(d=>d.e),datasets:[{data:comb.map(d=>d.v),backgroundColor:comb.map(d=>d.v>=(ind==='prev'?3000:ind==='perc'?70:93)?'rgba(200,40,30,.8)':d.v>=(ind==='prev'?2000:ind==='perc'?55:91)?'rgba(181,122,16,.72)':'rgba(26,122,66,.72)'),borderRadius:3}]},options:{indexAxis:'y',...CO,plugins:{...CO.plugins,legend:{display:false}},scales:{x:{...Xp,ticks:{...Xp.ticks,callback:v=>ind==='prev'?Math.round(v/1000)+'k':v+'%'}},y:Yt}}});
+}
+
+// ── DATOS CRUDOS ─────────────────────────────────────
+let rawData=[];
+function initDatos(){
+  rawData=D.estados.map((e,i)=>({...e,i:i+1}));
+  renderRaw(rawData);
+  initRawCharts();
+}
+function renderRaw(data){
+  const tbody=document.getElementById('rawbody');tbody.innerHTML='';
+  data.forEach(d=>{
+    const vc=d.prev>=3000?'hi':d.prev<2000?'lo':'mid';
+    const cc=d.c==='+'?'<span class="pill pr" style="font-size:.56rem">▲ Empeoró</span>':d.c==='-'?'<span class="pill pg" style="font-size:.56rem">▼ Mejoró</span>':'<span class="pill pgray" style="font-size:.56rem">= Sin cambio</span>';
+    tbody.innerHTML+=`<tr>
+      <td style="color:var(--text3);font-size:.58rem">${d.i}</td>
+      <td style="font-weight:600">${d.e}</td>
+      <td style="color:var(--b400);font-size:.62rem">${d.reg}</td>
+      <td class="num ${vc}">${d.prev.toLocaleString()}</td>
+      <td class="num ${vc}">${d.vict}%</td>
+      <td class="num ${d.perc>=70?'hi':''}">${d.perc}%</td>
+      <td class="num ${d.cn>=93?'hi':d.cn<90?'lo':''}">${d.cn}%</td>
+      <td class="num" style="color:var(--b500)">$${d.costo.toLocaleString()}</td>
+      <td style="font-size:.65rem">${d.del}</td>
+      <td>${cc}</td>
+    </tr>`;
+  });
+  document.getElementById('rawcount').textContent=`${data.length} entidades · ENVE 2024`;
+}
+function filterRaw(q){
+  renderRaw(rawData.filter(d=>d.e.toLowerCase().includes(q.toLowerCase())||d.reg.toLowerCase().includes(q.toLowerCase())));
+}
+function initRawCharts(){
+  const vals=D.estados.map(e=>e.prev);
+  const bins=[{r:'<1,500',c:0},{r:'1,500–1,999',c:0},{r:'2,000–2,499',c:0},{r:'2,500–2,999',c:0},{r:'3,000–3,499',c:0},{r:'≥3,500',c:0}];
+  vals.forEach(v=>{if(v<1500)bins[0].c++;else if(v<2000)bins[1].c++;else if(v<2500)bins[2].c++;else if(v<3000)bins[3].c++;else if(v<3500)bins[4].c++;else bins[5].c++;});
+  new Chart(document.getElementById('chRawH'),{type:'bar',data:{labels:bins.map(b=>b.r),datasets:[{data:bins.map(b=>b.c),backgroundColor:['rgba(26,122,66,.72)','rgba(26,122,66,.6)','rgba(181,122,16,.65)','rgba(181,122,16,.78)','rgba(200,40,30,.72)','rgba(200,40,30,.85)'],borderRadius:3}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0d2140',bodyFont:{family:'Montserrat',size:10},callbacks:{label:ctx=>` ${ctx.raw} estados`}}},scales:{x:{ticks:{color:'#9bb0c8',font:{size:8,family:'Montserrat'}},grid:{display:false}},y:{ticks:{color:'#9bb0c8',font:{size:9,family:'Montserrat'}},grid:{color:'rgba(0,0,0,.05)'}}}}});
+
+  const pts=D.estados.map(e=>({x:e.prev/1000,y:e.perc,label:e.e}));
+  new Chart(document.getElementById('chRawS'),{type:'scatter',data:{datasets:[{data:pts,backgroundColor:'rgba(46,107,200,.55)',pointRadius:4,pointHoverRadius:6}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0d2140',titleFont:{family:'Montserrat',size:9},bodyFont:{family:'Montserrat',size:9},callbacks:{title:ctx=>ctx[0].raw.label,label:ctx=>` Prev: ${f(ctx.parsed.x)}k · Percep: ${ctx.parsed.y}%`}}},scales:{x:{title:{display:true,text:'Tasa víctimas/10k (miles)',color:'#9bb0c8',font:{size:8,family:'Montserrat'}},ticks:{color:'#9bb0c8',font:{size:9}},grid:{color:'rgba(0,0,0,.05)'}},y:{title:{display:true,text:'% Percepción inseguridad',color:'#9bb0c8',font:{size:8,family:'Montserrat'}},ticks:{color:'#9bb0c8',font:{size:9},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.05)'}}}}});
+
+  const cnSorted=[...D.estados].sort((a,b)=>b.cn-a.cn);
+  const top8=cnSorted.slice(0,4),bot4=cnSorted.slice(-4);
+  const comb=[...top8,...bot4];
+  new Chart(document.getElementById('chRawC'),{type:'bar',data:{labels:comb.map(d=>d.e),datasets:[{data:comb.map(d=>d.cn),backgroundColor:comb.map((d,i)=>i<4?'rgba(200,40,30,.75)':'rgba(26,122,66,.72)'),borderRadius:3}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0d2140',bodyFont:{family:'Montserrat',size:9},callbacks:{label:ctx=>` ${ctx.raw}%`}}},scales:{x:{...Xp,ticks:{...Xp.ticks,callback:v=>v+'%'},min:85},y:Yt}}});
+}
+
+// ── NAVEGACIÓN ───────────────────────────────────────
+const pinits={};
+function gp(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('active');
+  btn.classList.add('on');
+  if(!pinits[id]){
+    pinits[id]=true;
+    if(id==='quienes')initQuienes();
+    else if(id==='delitos')initDelitos();
+    else if(id==='costo')initCosto();
+    else if(id==='denuncia')initDenuncia();
+    else if(id==='percepcion')initPercepcion();
+    else if(id==='estados')initEstados();
+    else if(id==='datos')initDatos();
+  }
+}
+
+// ── BOOT ─────────────────────────────────────────────
+pinits.historia=true;
+initHistoria();
+</script>
+</body>
+</html>
